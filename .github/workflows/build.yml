@@ -53,6 +53,9 @@ jobs:
             'CONFIG_TARGET_siflower_sf19a2890=y' \
             'CONFIG_TARGET_siflower_sf19a2890_DEVICE_tenda_ac10-v5=y' \
             'CONFIG_PACKAGE_luci=y' \
+            'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y' \
+            'CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y' \
+            'CONFIG_LUCI_LANG_zh-cn=y' \
             > .config
           make defconfig
 
