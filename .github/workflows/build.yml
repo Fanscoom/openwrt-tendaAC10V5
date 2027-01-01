@@ -16,6 +16,13 @@ jobs:
           ref: sf19a2890/tenda-ac10-v5
           fetch-depth: 1
 
+      - name: Apply WiFi driver patch (PR #27650)
+        run: |
+          git config user.email "ci@example.com"
+          git config user.name "CI"
+          git am .github/patches/sfwifi-wifi-support.patch || { git am --abort; git apply --whitespace=nowarn .github/patches/sfwifi-wifi-support.patch; }
+          git status --short | head -5
+
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
@@ -56,6 +63,8 @@ jobs:
             'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y' \
             'CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y' \
             'CONFIG_LUCI_LANG_zh-cn=y' \
+            'CONFIG_PACKAGE_kmod-sfwifi=y' \
+            'CONFIG_PACKAGE_sfwifi-firmware=y' \
             > .config
           make defconfig
 
